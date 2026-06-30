@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alke Wallet · Inicio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <div id="navbar-zona"></div>
+
+    <main class="contenedor fade-in">
+
+      <div class="encabezado-pagina">
+        <p class="eyebrow">Resumen de tu cuenta</p>
+        <h1 id="saludo">Hola, Evelyn 👋</h1>
+        <p>Este es el estado actual de tu billetera digital.</p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-lg-7">
+          <div class="tarjeta-saldo h-100">
+            <p class="et">Saldo disponible</p>
+            <p class="monto" id="saldo-actual">$0</p>
+            <p class="cuenta" id="num-cuenta">**** **** **** 4026</p>
+            <div class="chip"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="row g-4 h-100">
+            <div class="col-6">
+              <div class="tarjeta h-100"><div class="tarjeta-cuerpo mini-stat">
+                <p class="et">Ingresos del mes</p>
+                <p class="val" id="stat-ingresos">$0</p>
+                <p class="delta up">▲ Entradas</p>
+              </div></div>
+            </div>
+            <div class="col-6">
+              <div class="tarjeta h-100"><div class="tarjeta-cuerpo mini-stat">
+                <p class="et">Egresos del mes</p>
+                <p class="val" id="stat-egresos">$0</p>
+                <p class="delta down">▼ Salidas</p>
+              </div></div>
+            </div>
+            <div class="col-12">
+              <div class="tarjeta h-100"><div class="tarjeta-cuerpo mini-stat">
+                <p class="et">Movimientos registrados</p>
+                <p class="val" id="stat-cantidad">0</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.2rem;color:var(--azul-900);margin:2.2rem 0 1rem">Acciones rápidas</h2>
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <a href="deposit.html" class="tarjeta acceso"><div class="tarjeta-cuerpo acceso">
+            <span class="ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 11 6 6 6-6"/><path d="M5 5h14" transform="translate(0 -2)"/></svg>
+            </span>
+            <h3>Depositar fondos</h3>
+            <p>Carga dinero a tu billetera de forma instantánea.</p>
+          </div></a>
+        </div>
+
+        <div class="col-md-4">
+          <a href="sendmoney.html" class="tarjeta acceso"><div class="tarjeta-cuerpo acceso">
+            <span class="ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+            </span>
+            <h3>Enviar dinero</h3>
+            <p>Transfiere a tus contactos en segundos.</p>
+          </div></a>
+        </div>
+
+        <div class="col-md-4">
+          <a href="transactions.html" class="tarjeta acceso"><div class="tarjeta-cuerpo acceso">
+            <span class="ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+            </span>
+            <h3>Ver movimientos</h3>
+            <p>Revisa el historial completo de transacciones.</p>
+          </div></a>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-zona"></div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

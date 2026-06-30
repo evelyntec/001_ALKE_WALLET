@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alke Wallet · Depositar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="navbar-zona"></div>
+
+    <main class="contenedor fade-in">
+      <div class="encabezado-pagina">
+        <p class="eyebrow">Administración de fondos</p>
+        <h1>Depositar dinero</h1>
+        <p>Carga fondos a tu billetera. La operación se refleja al instante.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="tarjeta"><div class="tarjeta-cuerpo">
+            <div id="zona-alerta"></div>
+
+            <form id="form-deposito" novalidate>
+              <div class="campo">
+                <label for="monto">Monto a depositar (CLP)</label>
+                <div class="input-icono">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  <input type="number" id="monto" placeholder="0" min="1" />
+                </div>
+                <span class="campo-error" id="err-monto"></span>
+              </div>
+
+              <label class="form-label" style="font-size:.85rem;font-weight:600;color:var(--gris-700)">Montos sugeridos</label>
+              <div class="montos-rapidos mb-4">
+                <button type="button" class="monto-rapido" data-monto="10000">$10.000</button>
+                <button type="button" class="monto-rapido" data-monto="50000">$50.000</button>
+                <button type="button" class="monto-rapido" data-monto="100000">$100.000</button>
+                <button type="button" class="monto-rapido" data-monto="250000">$250.000</button>
+              </div>
+
+              <div class="campo">
+                <label for="medio">Medio de pago</label>
+                <select id="medio" class="form-control">
+                  <option value="tarjeta">Tarjeta de débito</option>
+                  <option value="transferencia">Transferencia bancaria</option>
+                  <option value="caja">Depósito en caja</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primario btn-bloque">Realizar depósito</button>
+            </form>
+          </div></div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="tarjeta-saldo">
+            <p class="et">Saldo actual</p>
+            <p class="monto" id="saldo-actual">$0</p>
+            <p class="cuenta">Se actualiza tras cada depósito</p>
+            <div class="chip"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-zona"></div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/deposit.js"></script>
+</body>
+</html>

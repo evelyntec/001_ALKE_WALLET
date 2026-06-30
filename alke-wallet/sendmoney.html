@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alke Wallet · Enviar dinero</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="navbar-zona"></div>
+
+    <main class="contenedor fade-in">
+      <div class="encabezado-pagina">
+        <p class="eyebrow">Envío y recepción de fondos</p>
+        <h1>Enviar dinero</h1>
+        <p>Transfiere a tus contactos de la agenda. Busca por nombre o alias.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="tarjeta"><div class="tarjeta-cuerpo">
+            <div id="zona-alerta"></div>
+
+            <form id="form-envio" novalidate>
+              <div class="campo">
+                <label for="buscar-contacto">Buscar contacto</label>
+                <div class="autocomplete-wrap">
+                  <div class="input-icono">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="buscar-contacto" placeholder="Escribe un nombre o alias…" autocomplete="off" />
+                  </div>
+                  <div class="autocomplete-lista" id="lista-sugerencias"></div>
+                </div>
+                <span class="campo-error" id="err-contacto"></span>
+
+                <div class="contactos-chips" id="chips-recientes"></div>
+              </div>
+
+              <div class="campo" id="destinatario-box" style="display:none">
+                <label>Destinatario seleccionado</label>
+                <div class="autocomplete-item activo" style="border-radius:var(--radio-sm);border:1.5px solid var(--azul-400)">
+                  <span class="av" id="dest-av"></span>
+                  <div>
+                    <div class="nom" id="dest-nom"></div>
+                    <div class="cta" id="dest-cta"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="campo">
+                <label for="monto-envio">Monto a enviar (CLP)</label>
+                <div class="input-icono">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  <input type="number" id="monto-envio" placeholder="0" min="1" />
+                </div>
+                <span class="campo-error" id="err-monto"></span>
+              </div>
+
+              <div class="campo">
+                <label for="mensaje">Mensaje (opcional)</label>
+                <input type="text" id="mensaje" class="form-control" placeholder="Ej: ¡Gracias por todo!" maxlength="60" />
+              </div>
+
+              <button type="submit" class="btn btn-primario btn-bloque">Enviar transferencia</button>
+            </form>
+          </div></div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="tarjeta-saldo mb-4">
+            <p class="et">Saldo disponible</p>
+            <p class="monto" id="saldo-actual">$0</p>
+            <p class="cuenta">Disponible para transferir</p>
+            <div class="chip"></div>
+          </div>
+
+          <div class="tarjeta"><div class="tarjeta-cuerpo">
+            <h3 style="font-size:1.05rem;color:var(--azul-900);margin-bottom:.3rem">Agenda de contactos</h3>
+            <p style="font-size:.88rem;color:var(--gris-500);margin-bottom:1rem">¿No encuentras a alguien? Agrégalo a tu agenda.</p>
+            <button type="button" class="btn btn-fantasma btn-bloque" data-bs-toggle="modal" data-bs-target="#modalContacto">
+              + Agregar nuevo contacto
+            </button>
+          </div></div>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-zona"></div>
+  </div>
+
+  <div class="modal fade" id="modalContacto" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:var(--radio);border:none">
+        <div class="modal-header" style="border-bottom:1px solid var(--gris-200)">
+          <h5 class="modal-title" style="font-family:var(--fuente-titulo);color:var(--azul-900)">Nuevo contacto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="campo">
+            <label for="nc-nombre">Nombre completo</label>
+            <input type="text" id="nc-nombre" class="form-control" placeholder="Ej: Laura Gómez" />
+            <span class="campo-error" id="err-nc-nombre"></span>
+          </div>
+          <div class="campo">
+            <label for="nc-cuenta">Número de cuenta</label>
+            <input type="text" id="nc-cuenta" class="form-control" placeholder="Ej: CL-0000-0000" />
+            <span class="campo-error" id="err-nc-cuenta"></span>
+          </div>
+        </div>
+        <div class="modal-footer" style="border-top:1px solid var(--gris-200)">
+          <button type="button" class="btn btn-fantasma" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primario" id="btn-guardar-contacto">Guardar contacto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/sendmoney.js"></script>
+</body>
+</html>
